@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import bodyParser from "body-parser";
 import express from "express";
 
+const PORT = process.env.PORT || 5000;
 const app = express();
 
 app.use(express.static("images"));
@@ -53,4 +54,8 @@ app.use((req, res, next) => {
   res.status(404).json({ message: "404 - Not Found" });
 });
 
-app.listen(5000);
+
+
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en puerto ${PORT}`);
+});
